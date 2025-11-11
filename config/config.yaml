@@ -1,0 +1,84 @@
+# U-TRAX-ICS Configuration
+
+# Data Configuration
+data:
+  n_features: 51  # SWaT sensor/actuator variables
+  sampling_rate: 1  # Hz
+  n_phases: 6  # P1-P6
+
+# Phase Detection
+phase_detection:
+  window_size: 100
+  n_clusters: 6
+  change_threshold: 0.05
+
+# Edge Detectors
+detectors:
+  hst_qf_db:
+    max_depth: 15
+    n_trees: 25
+    window_size: 256
+    quantile_threshold: 0.95
+    drift_alpha: 0.01
+  
+  iforest_asd_pp:
+    n_trees: 100
+    subsample_size: 256
+    shadow_ratio: 0.5
+    adaptation_rate: 0.01
+  
+  clustream_q:
+    n_micro_clusters: 50
+    horizon: 1000
+    t_gap: 100
+    radius_factor: 2.0
+  
+  rrcf_ti:
+    n_trees: 40
+    tree_size: 256
+    temporal_weight: 0.3
+
+# Calibration
+calibration:
+  icad_lite:
+    window_size: 200
+    min_window: 50
+    max_window: 1000
+    ks_threshold: 0.05
+    alpha: 0.01
+
+# Fusion
+fusion:
+  foaf_u:
+    learning_rate: 0.1
+    fn_weight: 3.0
+    fp_weight: 1.0
+    latency_weight: 0.1
+    explain_weight: 0.1
+  
+  crc:
+    target_fpr: 0.01
+    kp: 0.1
+    ki: 0.01
+    kd: 0.05
+    alpha_min: 0.001
+    alpha_max: 0.5
+  
+  rdm_u:
+    capacity: 1000
+    boundary_margin: 0.1
+    drift_threshold: 0.1
+
+# Explainability
+explainability:
+  xai:
+    top_k_features: 5
+  xcr:
+    stability_weight: 0.2
+    window_size: 10
+
+# Performance
+performance:
+  edge_latency_budget_ms: 10
+  end_to_end_latency_budget_ms: 50
+  batch_size: 1  # Online processing
